@@ -42,14 +42,14 @@ const elysiumTranslations = {
 
         // Index: Events section
         "events_title": "KÖVETKEZŐ ESEMÉNYEK",
-        "event1_date": "2026. SZEPTEMBER 5., 22:00-06:00",
-        "event1_location": "BUDAPEST, ARZENÁL",
-        "event2_date": "2026. OKTÓBER 31.",
-        "event2_location": "BUDAPEST, AKVÁRIUM KLUB",
+        "event3_date": "2027. FEBRUÁR 5.",
+        "event3_location": "BUDAPEST, ARZENÁL",
         "event_btn_buy": "JEGYVÁSÁRLÁS",
         "events_soon_kicker": "ÚJ DÁTUMOK ÉRKEZNEK",
         "events_soon": "HAMAROSAN",
         "events_soon_sub": "A következő Elysium éjszaka már készül. Kövess minket, hogy elsőként értesülj.",
+        "events_more_kicker": "HAMAROSAN",
+        "events_more": "TOVÁBBI ESEMÉNYEK ÉRKEZNEK...",
 
         // Gallery section
         "gallery_title": "GALÉRIA",
@@ -59,11 +59,44 @@ const elysiumTranslations = {
         "sponsors_title": "SZPONZORAINK",
         "footer_email_btn": "E-MAIL KÜLDÉSE",
         "footer_impressum": "IMPRESSZUM",
-        "footer_privacy": "ADATVÉDELMI TÁJÉKOZTATÓ",
+        "footer_privacy": "ADATKEZELÉSI TÁJÉKOZTATÓ",
+        "footer_house_rules": "HÁZIREND",
+        "footer_cookies": "SÜTI BEÁLLÍTÁSOK",
+        "legal_back_contact": "VISSZA A KAPCSOLATHOZ",
 
-        // Management Page
+        // Cookie Banner / Modal
+        "cookie_kicker": "ADATVÉDELEM & SÜTIK",
+        "cookie_title": "COOKIE BEÁLLÍTÁSOK",
+        "cookie_desc": "Weboldalunk sütiket (cookie-kat) használ a biztonságos működés, a felhasználói élmény javítása, valamint statisztikai és marketing célok érdekében. Részletek az <a href=\"adatkezeles.html\" class=\"cookie-policy-link\">Adatkezelési tájékoztatóban</a>.",
+        "cookie_accept_all": "ÖSSZES ELFOGADÁSA",
+        "cookie_reject": "CSAK SZÜKSÉGESEK",
+        "cookie_settings_btn": "TESTRESZABÁS",
+        "cookie_save": "BEÁLLÍTÁSOK MENTÉSE",
+        "cookie_cat_necessary_title": "Működéshez szükséges sütik",
+        "cookie_cat_necessary_desc": "A weboldal alapvető működéséhez és biztonságához elengedhetetlen sütik. Ezek nem kapcsolhatók ki.",
+        "cookie_cat_necessary_badge": "MINDIG AKTÍV",
+        "cookie_cat_stats_title": "Statisztikai sütik",
+        "cookie_cat_stats_desc": "Segítenek megérteni, hogyan használják a látogatók az oldalt, így folyamatosan fejleszthetjük a felületet.",
+        "cookie_cat_marketing_title": "Marketing sütik",
+        "cookie_cat_marketing_desc": "Releváns eseményajánlók és hirdetések megjelenítéséhez használt sütik.",
+
+        // Management Page & DJ Pages
         "residents_title": "REZIDENSEINK",
         "overlay_back": "VISSZA",
+        "dj_back_management": "VISSZA A MANAGEMENT-RE",
+        "dj_resident_badge": "ELYSIUM REZIDENS",
+        "dj_alvkard_p1": "ALVKARD schranz előadó és producer, az Elysium egyik karakteres rezidense. Hangzását a gyors tempó, a súlyos groove-ok és a direkt, energikus schranz világ határozza meg.",
+        "dj_alvkard_p2": "Producerként saját zenékkel is folyamatosan építi a projektjét, miközben az elmúlt időszakban számos fellépést tudhat maga mögött Magyarországon és külföldön, több meghatározó klub és esemény színpadán.",
+        "dj_h9x_p1": "H9X az Elysium egyik legegyedibb karakterű rezidense, akinek hangzásában a groove-os industrial alapok bolondosabb, váratlan és játékos dallamokkal találkoznak.",
+        "dj_h9x_p2": "Szettjeiben a súly és az energia mellett mindig jelen van egy kis kiszámíthatatlanság is, ami külön karaktert ad a produkcióinak. Az elmúlt időszakban több hazai és külföldi fellépésen is megmutatta ezt a hangzást, rangos klubokban és underground eseményeken egyaránt.",
+        "dj_miguel_p1": "Miguel az Elysium egyik meghatározó rezidense, producerként pedig több megjelenéssel is építi saját hangzását.",
+        "dj_miguel_p2": "Szettjeiben a bochka és az industrial keménysége találkozik a sötétebb, nyersebb energiákkal, és folyamatos feszültséggel. Az elmúlt időszakban számos alkalommal lépett fel Magyarországon és külföldön is, több rangos klubban és underground eseményen.",
+        "dj_satellite84_p1": "A SATELLITE84 egy magyar proper/groove techno formáció, amelyet SPI3GEL és Franzis Mate alapított 2023-ban. A páros kezdetben online rádióműsorban mutatkozott be, majd Elysium rezidensként egyre több pécsi és budapesti helyszínen lépett fel, köztük az A38 Hajón és az Arzenálban is.",
+        "dj_satellite84_p2": "Szettjeik középpontjában a groove-központú építkezés, a feszes ritmusok és a proper techno tudatosan felépített flow-ja áll. Az elmúlt években számos hazai és külföldi fellépésen bizonyítottak, Magyarország meghatározó klubjai és nemzetközi underground események színpadain egyaránt.",
+        "dj_pekker_p1": "Pekker nem fél kísérletezni a különböző hangzásokkal és stílusokkal. A proper techno, a hard techno és a keményebb, intenzívebb ritmusok között mozogva minden szettjébe a saját megközelítését hozza.",
+        "dj_pekker_p2": "Ahelyett, hogy egyetlen hangzásnál maradna, szívesen fedezi fel a techno különböző oldalait: groove-okat, energiát és váratlan elemeket kever, hogy minden alkalommal valami újat hozzon létre, amikor a pult mögé áll.",
+        "dj_riasss_p1": "A megállíthatatlan energia és a techno keményebb oldala iránti szenvedély hajtja: Riasss dübörgő kickek, gyors tempójú ritmusok és nyers schranz groove-ok erőteljes kombinációját hozza a táncparkettre.",
+        "dj_riasss_p2": "Szettjei az intenzitásról, a lendületről és arról szólnak, hogy a közönség az első kicktől az utolsó ütemig mozgásban maradjon. Nincsenek felesleges szünetek, csak tiszta energia és egy hangzás, ami önmagáért beszél.",
 
         // Festival Page
         "festival_hero_title": "FESZTIVÁL",
@@ -173,14 +206,14 @@ const elysiumTranslations = {
 
         // Index: Events section
         "events_title": "UPCOMING EVENTS",
-        "event1_date": "SEPTEMBER 5, 2026, 22:00-06:00",
-        "event1_location": "BUDAPEST, ARZENÁL",
-        "event2_date": "OCTOBER 31, 2026",
-        "event2_location": "BUDAPEST, AKVÁRIUM KLUB",
+        "event3_date": "FEBRUARY 5, 2027",
+        "event3_location": "BUDAPEST, ARZENÁL",
         "event_btn_buy": "BUY TICKETS",
         "events_soon_kicker": "NEW DATES INCOMING",
         "events_soon": "COMING SOON",
         "events_soon_sub": "The next Elysium night is in the making. Follow us to be the first to know.",
+        "events_more_kicker": "COMING SOON",
+        "events_more": "MORE EVENTS ON THE WAY...",
 
         // Gallery section
         "gallery_title": "GALLERY",
@@ -191,10 +224,43 @@ const elysiumTranslations = {
         "footer_email_btn": "SEND E-MAIL",
         "footer_impressum": "IMPRESSUM",
         "footer_privacy": "PRIVACY POLICY",
+        "footer_house_rules": "HOUSE RULES",
+        "footer_cookies": "COOKIE SETTINGS",
+        "legal_back_contact": "BACK TO CONTACT",
 
-        // Management Page
+        // Cookie Banner / Modal
+        "cookie_kicker": "PRIVACY & COOKIES",
+        "cookie_title": "COOKIE SETTINGS",
+        "cookie_desc": "Our website uses cookies to ensure proper operation, enhance user experience, and for statistical and marketing purposes. Read more in our <a href=\"adatkezeles.html\" class=\"cookie-policy-link\">Privacy Policy</a>.",
+        "cookie_accept_all": "ACCEPT ALL",
+        "cookie_reject": "NECESSARY ONLY",
+        "cookie_settings_btn": "CUSTOMIZE",
+        "cookie_save": "SAVE PREFERENCES",
+        "cookie_cat_necessary_title": "Strictly Necessary Cookies",
+        "cookie_cat_necessary_desc": "Essential for the basic operation and security of the website. These cannot be disabled.",
+        "cookie_cat_necessary_badge": "ALWAYS ACTIVE",
+        "cookie_cat_stats_title": "Statistical Cookies",
+        "cookie_cat_stats_desc": "Help us understand how visitors interact with the website so we can continuously improve the experience.",
+        "cookie_cat_marketing_title": "Marketing Cookies",
+        "cookie_cat_marketing_desc": "Used to display relevant event recommendations and advertisements.",
+
+        // Management Page & DJ Pages
         "residents_title": "OUR RESIDENTS",
         "overlay_back": "BACK",
+        "dj_back_management": "BACK TO MANAGEMENT",
+        "dj_resident_badge": "ELYSIUM RESIDENT",
+        "dj_alvkard_p1": "ALVKARD is a schranz artist and producer, and one of Elysium's defining residents. His signature sound is driven by relentless tempos, heavy grooves, and an intense, direct schranz aesthetic.",
+        "dj_alvkard_p2": "As a producer, he consistently develops his sonic identity with original releases, having performed across prominent club stages and underground gatherings both in Hungary and abroad.",
+        "dj_h9x_p1": "H9X is one of Elysium's most distinct residents, fusing driving industrial foundations with eccentric, unpredictable, and playful melodic hooks.",
+        "dj_h9x_p2": "His sets balance raw weight and intense drive with a touch of unpredictability, lending a sharp, idiosyncratic character to his performances across leading clubs and underground circuits at home and internationally.",
+        "dj_miguel_p1": "Miguel is a core resident of Elysium, actively carving out his sonic identity as a producer with multiple releases.",
+        "dj_miguel_p2": "His performances channel the raw force of bochka and industrial weight, converging into dark, gritty energy and continuous tension on dancefloors across Hungary and beyond.",
+        "dj_satellite84_p1": "SATELLITE84 is a Hungarian proper/groove techno project founded in 2023 by SPI3GEL and Franzis Mate. Debuting on online radio before joining Elysium as residents, the duo has played key venues across Pécs and Budapest, including A38 and Arzenál.",
+        "dj_satellite84_p2": "Their sound centers on groove-driven architecture, taut rhythms, and the calculated flow of proper techno, honed through appearances at premier clubs and underground gatherings across the country and abroad.",
+        "dj_pekker_p1": "Pekker isn't afraid to experiment with different sounds and styles. Moving between proper techno, hard techno and harder, more intense rhythms, he brings his own approach to every set.",
+        "dj_pekker_p2": "Rather than sticking to one specific sound, he enjoys exploring different sides of techno, mixing grooves, energy and unexpected elements to create something different each time he steps behind the decks.",
+        "dj_riasss_p1": "Driven by relentless energy and a passion for the harder side of techno, Riasss brings a powerful combination of pounding kicks, fast-paced rhythms and raw schranz grooves to the dancefloor.",
+        "dj_riasss_p2": "His sets are all about intensity, momentum and keeping the crowd moving from the first kick to the very last beat. No unnecessary breaks, just pure energy and a sound that speaks for itself.",
 
         // Festival Page
         "festival_hero_title": "FESTIVAL",
@@ -340,8 +406,197 @@ const elysiumTranslations = {
         }
     }
 
+    const COOKIE_STORAGE_KEY = 'elysium_cookie_consent';
+
+    function getCookieConsent() {
+        try {
+            const raw = localStorage.getItem(COOKIE_STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function saveCookieConsent(consent) {
+        const payload = {
+            necessary: true,
+            statistical: !!consent.statistical,
+            marketing: !!consent.marketing,
+            updatedAt: new Date().toISOString()
+        };
+        try {
+            localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+        window.dispatchEvent(new CustomEvent('elysium:cookieconsent', { detail: payload }));
+        return payload;
+    }
+
+    function initCookieConsent() {
+        if (document.getElementById('elysium-cookie-popup')) return;
+
+        const popup = document.createElement('div');
+        popup.id = 'elysium-cookie-popup';
+        popup.className = 'cookie-popup-wrapper';
+        popup.setAttribute('role', 'dialog');
+        popup.setAttribute('aria-live', 'polite');
+        popup.setAttribute('aria-hidden', 'true');
+
+        popup.innerHTML = `
+            <div class="cookie-popup-card">
+                <div class="cookie-popup-glow"></div>
+                <div class="cookie-popup-head">
+                    <div>
+                        <span class="cookie-popup-kicker" data-i18n="cookie_kicker">ADATVÉDELEM & SÜTIK</span>
+                        <h3 class="cookie-popup-title" data-i18n="cookie_title">COOKIE BEÁLLÍTÁSOK</h3>
+                    </div>
+                    <div class="cookie-popup-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                            <path d="M8.5 8.5v.01"></path>
+                            <path d="M16 15.5v.01"></path>
+                            <path d="M12 12v.01"></path>
+                            <path d="M11 17v.01"></path>
+                            <path d="M7 14v.01"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="cookie-popup-desc" data-i18n="cookie_desc">
+                    Weboldalunk sütiket (cookie-kat) használ a biztonságos működés, a felhasználói élmény javítása, valamint statisztikai és marketing célok érdekében. Részletek az <a href="adatkezeles.html" class="cookie-policy-link">Adatkezelési tájékoztatóban</a>.
+                </p>
+
+                <div class="cookie-popup-details" id="cookie-popup-details">
+                    <div class="cookie-cat-item">
+                        <div class="cookie-cat-info">
+                            <div class="cookie-cat-title" data-i18n="cookie_cat_necessary_title">Működéshez szükséges sütik</div>
+                            <div class="cookie-cat-desc" data-i18n="cookie_cat_necessary_desc">A weboldal alapvető működéséhez és biztonságához elengedhetetlen sütik. Ezek nem kapcsolhatók ki.</div>
+                        </div>
+                        <span class="cookie-cat-badge" data-i18n="cookie_cat_necessary_badge">MINDIG AKTÍV</span>
+                    </div>
+
+                    <label class="cookie-cat-item cookie-cat-toggleable" for="cookie-chk-stats">
+                        <div class="cookie-cat-info">
+                            <div class="cookie-cat-title" data-i18n="cookie_cat_stats_title">Statisztikai sütik</div>
+                            <div class="cookie-cat-desc" data-i18n="cookie_cat_stats_desc">Segítenek megérteni, hogyan használják a látogatók az oldalt, így folyamatosan fejleszthetjük a felületet.</div>
+                        </div>
+                        <div class="cookie-switch">
+                            <input type="checkbox" id="cookie-chk-stats" checked>
+                            <span class="cookie-slider"></span>
+                        </div>
+                    </label>
+
+                    <label class="cookie-cat-item cookie-cat-toggleable" for="cookie-chk-marketing">
+                        <div class="cookie-cat-info">
+                            <div class="cookie-cat-title" data-i18n="cookie_cat_marketing_title">Marketing sütik</div>
+                            <div class="cookie-cat-desc" data-i18n="cookie_cat_marketing_desc">Releváns eseményajánlók és hirdetések megjelenítéséhez használt sütik.</div>
+                        </div>
+                        <div class="cookie-switch">
+                            <input type="checkbox" id="cookie-chk-marketing" checked>
+                            <span class="cookie-slider"></span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="cookie-popup-actions">
+                    <button type="button" class="cookie-btn cookie-btn-primary" id="cookie-btn-accept-all" data-i18n="cookie_accept_all">ÖSSZES ELFOGADÁSA</button>
+                    <button type="button" class="cookie-btn cookie-btn-save" id="cookie-btn-save" data-i18n="cookie_save" style="display: none;">BEÁLLÍTÁSOK MENTÉSE</button>
+                    <div class="cookie-popup-subactions">
+                        <button type="button" class="cookie-btn cookie-btn-secondary" id="cookie-btn-reject" data-i18n="cookie_reject">CSAK SZÜKSÉGESEK</button>
+                        <button type="button" class="cookie-btn cookie-btn-ghost" id="cookie-btn-settings" data-i18n="cookie_settings_btn">TESTRESZABÁS</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(popup);
+
+        const detailsEl = document.getElementById('cookie-popup-details');
+        const btnAcceptAll = document.getElementById('cookie-btn-accept-all');
+        const btnReject = document.getElementById('cookie-btn-reject');
+        const btnSettings = document.getElementById('cookie-btn-settings');
+        const btnSave = document.getElementById('cookie-btn-save');
+        const chkStats = document.getElementById('cookie-chk-stats');
+        const chkMarketing = document.getElementById('cookie-chk-marketing');
+
+        function openCookiePopup(expandSettings) {
+            const existing = getCookieConsent();
+            if (existing) {
+                chkStats.checked = !!existing.statistical;
+                chkMarketing.checked = !!existing.marketing;
+            } else {
+                chkStats.checked = true;
+                chkMarketing.checked = true;
+            }
+
+            if (expandSettings) {
+                popup.classList.add('details-open');
+                btnSave.style.display = 'inline-flex';
+                btnSettings.style.display = 'none';
+            } else {
+                popup.classList.remove('details-open');
+                btnSave.style.display = 'none';
+                btnSettings.style.display = 'inline-flex';
+            }
+
+            popup.classList.add('active');
+            popup.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeCookiePopup() {
+            popup.classList.remove('active');
+            popup.setAttribute('aria-hidden', 'true');
+        }
+
+        btnAcceptAll.addEventListener('click', () => {
+            saveCookieConsent({ statistical: true, marketing: true });
+            closeCookiePopup();
+        });
+
+        btnReject.addEventListener('click', () => {
+            saveCookieConsent({ statistical: false, marketing: false });
+            closeCookiePopup();
+        });
+
+        btnSettings.addEventListener('click', () => {
+            popup.classList.add('details-open');
+            btnSave.style.display = 'inline-flex';
+            btnSettings.style.display = 'none';
+        });
+
+        btnSave.addEventListener('click', () => {
+            saveCookieConsent({
+                statistical: chkStats.checked,
+                marketing: chkMarketing.checked
+            });
+            closeCookiePopup();
+        });
+
+        // Bind any "#open-cookie-settings" button on the page
+        document.querySelectorAll('#open-cookie-settings, [data-open-cookies]').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                openCookiePopup(true);
+            });
+        });
+
+        // Auto-show if user hasn't made a choice yet
+        if (!getCookieConsent()) {
+            setTimeout(() => {
+                openCookiePopup(false);
+            }, 900);
+        }
+
+        window.ElysiumCookies = {
+            open: openCookiePopup,
+            close: closeCookiePopup,
+            getConsent: getCookieConsent
+        };
+    }
+
     function initLanguage() {
         const currentLang = getSavedLanguage();
+
+        initCookieConsent();
 
         // Bind language toggle buttons
         document.querySelectorAll('.lang-btn').forEach(btn => {

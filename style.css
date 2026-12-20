@@ -33,6 +33,17 @@ body {
     position: relative;
 }
 
+/* Mobile: hard-disable horizontal scrolling. iOS Safari ignores overflow-x on body alone,
+   so it is set on html too. 'clip' (unlike 'hidden') does not create a scroll container,
+   so GSAP pinning / sticky elements keep working. */
+@media (max-width: 1024px) {
+    html,
+    body {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+}
+
 /* The new fixed top header */
 #fixed-header {
     position: fixed;
@@ -40,15 +51,53 @@ body {
     left: 20px;
     width: calc(100% - 40px);
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: flex-start;
-    padding: 25px 4vw; /* Restored padding to place logo properly */
+    padding: 25px 4vw;
     z-index: 2010;
     pointer-events: none; /* Let clicks pass through empty space */
 }
 
+#fixed-header .hamburger-btn {
+    margin-left: auto;
+}
+
 #fixed-header > * {
     pointer-events: auto;
+}
+
+/* Mobilon áttetsző sötét sáv a fejléc mögött, hogy a görgetett tartalom ne ütközzön a logóval.
+   A sáv a képernyő tetejétől indul (a fejléc 20px-rel lejjebb ül, és GSAP még -20px-et tol rajta). */
+@media (max-width: 768px) {
+    #fixed-header::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        left: -20px;
+        right: -20px;
+        height: 150px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Telefonon a logó és a menügomb arányosan (~75%) kisebb */
+    #fixed-header {
+        padding: 20px 4vw;
+    }
+    #fixed-header .logo-img {
+        height: 98px;
+        margin-top: -19px;
+    }
+    #fixed-header .hamburger-btn {
+        width: 45px;
+        height: 45px;
+        margin-top: 8px;
+    }
+    #fixed-header .fp-cross-svg {
+        width: 33px;
+        height: 33px;
+    }
 }
 
 .navbar {
@@ -153,7 +202,8 @@ body {
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.hamburger-btn:hover {
+/* töltés alatt nincs hover: a fejlécbe repülő ujjlenyomat különben egy felnagyított gombra érkezne */
+html:not(.is-loading) .hamburger-btn:hover {
     transform: scale(1.12);
     opacity: 0.7;
 }
@@ -725,8 +775,12 @@ body.menu-open .menu-lang-switch {
     background: #000;
     height: 100%;
     position: relative;
-    animation: slideUpReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
     border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Ha a loader.js nem futott le (html-en nincs .is-loading), a blokkok a régi módon maguktól felcsúsznak */
+html:not(.is-loading) .loader-overlay:not(.is-out) .loader-block {
+    animation: slideUpReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
 }
 
 .loader-block:last-child {
@@ -756,6 +810,150 @@ body.menu-open .menu-lang-switch {
 @keyframes slideUpReveal {
     0% { transform: translateY(0); }
     100% { transform: translateY(calc(-100% - 20px)); }
+}
+
+/* ==============================
+   LOGÓ TÖLTŐKÉPERNYŐ (loader.js építi fel)
+   1. fehéren kirajzolódik a logó két keresztvonala
+   2. a valódi töltés ütemében egymás után megjelenik a négy ujjlenyomat-negyed
+   3. beúszik az ELYSIUM felirat, alatta a szlogen
+   4. a blokkok felcsúsznak, az ujjlenyomat és a felirat a fejlécbe repül
+   Csak transform és opacity mozog, hogy minden a compositoron fusson.
+   ============================== */
+.loader-overlay.is-out .loader-block {
+    animation: slideUpReveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+.loader-overlay.is-out .loader-block:nth-child(1) { animation-delay: 0s; }
+.loader-overlay.is-out .loader-block:nth-child(2) { animation-delay: 0.06s; }
+.loader-overlay.is-out .loader-block:nth-child(3) { animation-delay: 0.12s; }
+.loader-overlay.is-out .loader-block:nth-child(4) { animation-delay: 0.18s; }
+.loader-overlay.is-out .loader-block:nth-child(5) { animation-delay: 0.24s; }
+.loader-overlay.is-out .loader-block:nth-child(6) { animation-delay: 0.30s; }
+.loader-overlay.is-out .loader-block:nth-child(7) { animation-delay: 0.36s; }
+
+/* Töltés alatt a fejléc logói rejtve: a töltő repíti oda a saját példányát */
+html.is-loading #fixed-header .logo-img,
+html.is-loading #fixed-header .fp-image {
+    visibility: hidden;
+}
+html.is-loading #fixed-header > * {
+    pointer-events: none;
+}
+
+.ld-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 2;
+    --fp: min(260px, 54vw);                  /* ujjlenyomat mérete */
+    --ww: min(280px, 60vw);                  /* felirat képének mérete (négyzetes png) */
+    --gap: calc(var(--fp) * 0.13);
+    --band: calc(var(--ww) * 0.1406);        /* a felirat a png 44–58%-os sávjában van */
+    --lab: 40px;
+    --ht: calc(var(--fp) + var(--gap) + var(--band) + var(--lab));
+}
+
+.ld-fp {
+    position: absolute;
+    width: var(--fp);
+    height: var(--fp);
+    left: calc(var(--fp) / -2);
+    top: calc(var(--ht) / -2);
+    transform-origin: 0 0;
+}
+.ld-fp img,
+.ld-word img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* A logó két keresztvonala, a png-ből lemért helyeken (az ujjlenyomat dobozának %-ában),
+   a középpontból kifelé rajzolódva */
+.ld-line {
+    position: absolute;
+    background: #fff;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.5s ease;
+}
+.ld-line.t { left: 46.17%; top: 6.93%;  width: 1px; height: 46.3%;  margin-left: -0.5px; transform-origin: 50% 100%; transform: scaleY(0); }
+.ld-line.b { left: 46.48%; top: 55.52%; width: 1px; height: 44.48%; margin-left: -0.5px; transform-origin: 50% 0;    transform: scaleY(0); }
+.ld-line.r { left: 49.27%; top: 48.36%; height: 1px; width: 34.58%; margin-top: -0.5px;  transform-origin: 0 50%;    transform: scaleX(0); }
+.ld-line.l { left: 16.15%; top: 55.6%;  height: 1px; width: 30.41%; margin-top: -0.5px;  transform-origin: 100% 50%;  transform: scaleX(0); }
+html.ld-on .ld-line { transform: none; }
+html.ld-on .ld-line.t { transition-delay: 0.10s; }
+html.ld-on .ld-line.b { transition-delay: 0.10s; }
+html.ld-on .ld-line.r { transition-delay: 0.30s; }
+html.ld-on .ld-line.l { transition-delay: 0.30s; }
+/* a teljes logó beállta után átadják a helyet a logó saját (vékonyabb) vonalainak */
+html.ld-done .ld-line { opacity: 0; transition-delay: 0.2s; }
+
+/* A négy ujjlenyomat-negyed: ugyanaz a kép, négy téglalapra vágva, hézag és átfedés nélkül
+   (bal oszlop a bal vízszintes vonalnál, jobb oszlop a jobb vízszintesnél válik ketté) */
+.ld-q {
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ld-q.tl { clip-path: inset(0 53.68% 44.4% 0);   transform: translate3d(-10px, -10px, 0); }
+.ld-q.tr { clip-path: inset(0 0 51.64% 46.32%);  transform: translate3d(10px, -10px, 0); }
+.ld-q.br { clip-path: inset(48.36% 0 0 46.32%);  transform: translate3d(10px, 10px, 0); }
+.ld-q.bl { clip-path: inset(55.6% 53.68% 0 0);   transform: translate3d(-10px, 10px, 0); }
+.ld-q.on { opacity: 1; transform: none; }
+/* ha mind a négy a helyén van, egyetlen teljes kép veszi át (így a vágásoknál sincs hajszálvonal) */
+.ld-full { opacity: 0; }
+html.ld-done .ld-full { opacity: 1; }
+html.ld-done .ld-q { opacity: 0; transition: none; }
+
+.ld-word {
+    position: absolute;
+    width: var(--ww);
+    height: var(--ww);
+    left: calc(var(--ww) / -2);
+    top: calc(var(--ht) / -2 + var(--fp) + var(--gap) - var(--ww) * 0.4396);
+    transform-origin: 0 0;
+}
+.ld-wipe,
+.ld-wipe-in {
+    position: absolute;
+    inset: 0;
+}
+.ld-wipe { overflow: hidden; transform: translate3d(-100%, 0, 0); }
+.ld-wipe-in { transform: translate3d(100%, 0, 0); }
+html.ld-done .ld-wipe,
+html.ld-done .ld-wipe-in {
+    transform: none;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.25, 1) 0.1s;
+}
+
+.ld-slogan {
+    position: absolute;
+    left: -50vw;
+    width: 100vw;
+    top: calc(var(--ht) / 2 - 16px);
+    font-family: var(--font-main);
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 0.4em;
+    padding-left: 0.4em; /* a betűköz a sor végére is tesz helyet, így marad középen */
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 0.6s ease 0.5s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+.ld-slogan b {
+    font-weight: inherit;
+    color: var(--accent-red);
+}
+html.ld-done .ld-slogan { opacity: 1; transform: none; }
+.loader-overlay.is-out .ld-word { opacity: 0; transform: translate3d(0, -14px, 0); transition: opacity 0.35s ease, transform 0.45s ease; }
+.loader-overlay.is-out .ld-slogan { opacity: 0; transform: none; transition: opacity 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-overlay { display: none; }
 }
 
 /* Removed CSS entrance animations to handle them via GSAP */
@@ -1268,11 +1466,17 @@ body.menu-open .menu-lang-switch {
         min-height: 50vh;
     }
     .coming-soon-content {
-        padding: 100px 30px 40px 30px;
+        padding: 100px 24px 40px 24px;
+        container-type: inline-size; /* Lets the headline size itself to the available text width */
     }
     .coming-soon-text {
-        letter-spacing: 2px;
+        /* cqi = % of the text area's width, so "HAMAROSAN..." always fits on one line */
+        font-size: 8cqi;
+        letter-spacing: 1px;
         margin-bottom: 20px;
+    }
+    .coming-soon-text > span {
+        white-space: nowrap;
     }
     .coming-soon-text::after {
         width: 80px;
@@ -1395,12 +1599,47 @@ body.menu-open .menu-lang-switch {
     background-color: rgba(197, 0, 0, 0.1);
 }
 
+/* --- Jobb oldali „további események” panel (kép nélkül) ---
+   Ugyanolyan magas, mint a bal oldali kártya, és ugyanúgy 150 px-szel lejjebb ül:
+   a stretch kitölti a sort, a -150 px alsó margó kiegyenlíti a felső eltolást. */
+.event-card-more {
+    align-self: stretch;
+    margin-bottom: -150px;
+    min-height: 280px;
+}
+
+.event-card-more .event-card-content {
+    justify-content: center;
+    padding-bottom: 80px; /* a szöveg ne érjen le a jobb alsó levágásig */
+}
+
+.event-more-text {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+}
+
+/* a lejjebb tolt panel alja ne lógjon rá a következő szekcióra */
+.events-grid:has(.event-card-more) {
+    padding-bottom: 150px;
+}
+
 @media (max-width: 1024px) {
     .events-grid {
         grid-template-columns: 1fr;
     }
     .event-card:nth-child(2) {
         margin-top: 0;
+    }
+    .event-card-more {
+        margin-bottom: 0;
+        min-height: 220px;
+    }
+    .events-grid:has(.event-card-more) {
+        padding-bottom: 0;
     }
     .events-title {
         font-size: 60px;
@@ -1410,11 +1649,27 @@ body.menu-open .menu-lang-switch {
 
 @media (max-width: 768px) {
     .events-title {
-        font-size: 45px;
+        /* 10.5vw: a leghosszabb szó (ESEMÉNYEK) keskeny telefonon is kifér */
+        font-size: min(45px, 10.5vw);
     }
     .event-btn {
-        padding: 10px 20px; /* Make button smaller to fit */
-        font-size: 11px;
+        padding: 8px 14px; /* Make button smaller to fit */
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+    .event-card-content {
+        padding: 28px 24px;
+    }
+    /* A jobb felső sarokban marad, de beljebb ül, hogy ne érjen a ferde levágáshoz */
+    .event-card.cutout-tl .event-btn {
+        top: 26px;
+        right: 22px;
+    }
+    /* Ugyanaz a trapéz, mint gépen, csak kicsiben (45°-os oldalak, lapos alj) */
+    .about-slider-shape {
+        left: -30px;
+        height: 44px;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 44px) 100%, 44px 100%);
     }
 }
 
@@ -1467,16 +1722,21 @@ body.menu-open .menu-lang-switch {
     }
     .about-text {
         flex: none; /* Prevent vertical stretching so justify-content: center can work */
+        font-size: 16px; /* script.js ezt csökkenti, ha egy dia szövege nem fér ki */
     }
     .mobile-smaller-text {
-        font-size: 16px; /* Just slightly smaller to fit */
+        font-size: 1em;
     }
     .about-text p {
-        margin-bottom: 20px;
+        margin-bottom: 1.25em;
+    }
+    .about-text p:last-child {
+        margin-bottom: 0;
     }
     .highlight-text {
-        font-size: 20px;
+        font-size: 1.25em;
         padding-left: 20px;
+        margin-bottom: 1.5em !important;
     }
     .about-image-wrapper {
         height: 100%;
@@ -1619,7 +1879,7 @@ body.menu-open .menu-lang-switch {
     .masonry-column {
         width: 86vw;
         height: auto;
-        gap: 2vh; /* Use vh for gap to be perfectly proportional */
+        gap: 10px; /* = G_GAP a script.js / festival.js galéria-animációjában */
     }
     .col-left { 
         left: 7vw; 
@@ -1628,8 +1888,22 @@ body.menu-open .menu-lang-switch {
     }
     .gallery-img { border-radius: 12px; }
     .g-left-1, .g-left-2 {
-        height: 24vh;
+        /* A három kép a fejléc (100px) és a gomb (130px) közé fér, 2×10px réssel —
+           ugyanez a számítás van a script.js / festival.js galéria-animációjában */
+        height: calc((100vh - 250px) / 3);
+        width: 100%; /* a gépes, eltolt elrendezés (88% + 12% margó) mobilon nem kell */
+        margin-top: 0;
+        margin-left: 0;
         margin-bottom: 0 !important; /* Force override just in case */
+    }
+    .gallery-overlay-top h2 {
+        font-size: min(80px, 15vw);
+        margin-left: 0;
+    }
+    .gallery-btn {
+        padding: 13px 28px;
+        font-size: 12px;
+        letter-spacing: 1.5px;
     }
 }
 
@@ -1941,5 +2215,334 @@ body.menu-open .menu-lang-switch {
         left: 50% !important;
         transform: translateX(-50%) !important;
         z-index: 20 !important;
+    }
+}
+
+/* ============================================
+   COOKIE CONSENT POPUP (GLOBAL)
+   ============================================ */
+.cookie-popup-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9998;
+    width: calc(100vw - 48px);
+    max-width: 430px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(28px) scale(0.96);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0.4s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.cookie-popup-wrapper.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0s;
+}
+
+.cookie-popup-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(12, 12, 15, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(197, 0, 0, 0.12);
+}
+
+.cookie-popup-glow {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(197, 0, 0, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cookie-popup-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cookie-popup-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 4px;
+}
+
+.cookie-popup-title {
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+}
+
+.cookie-popup-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(197, 0, 0, 0.12);
+    border: 1px solid rgba(197, 0, 0, 0.3);
+    color: var(--accent-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cookie-popup-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0 0 18px 0;
+}
+
+.cookie-popup-desc a {
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-red);
+    text-underline-offset: 3px;
+    transition: color 0.25s ease;
+}
+
+.cookie-popup-desc a:hover {
+    color: var(--accent-red);
+}
+
+/* Expandable Details */
+.cookie-popup-details {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.cookie-popup-wrapper.details-open .cookie-popup-details {
+    display: flex;
+}
+
+.cookie-cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 13px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.cookie-cat-toggleable {
+    cursor: pointer;
+}
+
+.cookie-cat-toggleable:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.cookie-cat-info {
+    flex: 1;
+}
+
+.cookie-cat-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.cookie-cat-desc {
+    font-size: 11.5px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cookie-cat-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    background: rgba(197, 0, 0, 0.12);
+    border: 1px solid rgba(197, 0, 0, 0.28);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Custom Switch */
+.cookie-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.cookie-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cookie-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    transition: 0.3s ease;
+}
+
+.cookie-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    bottom: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cookie-switch input:checked + .cookie-slider {
+    background: var(--accent-red);
+    box-shadow: 0 0 10px rgba(197, 0, 0, 0.45);
+}
+
+.cookie-switch input:checked + .cookie-slider::before {
+    transform: translateX(18px);
+}
+
+/* Buttons */
+.cookie-popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cookie-popup-subactions {
+    display: flex;
+    gap: 8px;
+}
+
+.cookie-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.cookie-btn-primary {
+    width: 100%;
+    background: var(--accent-red);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(197, 0, 0, 0.35);
+}
+
+.cookie-btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(197, 0, 0, 0.5);
+}
+
+.cookie-btn-save {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.cookie-btn-save:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+}
+
+.cookie-btn-secondary,
+.cookie-btn-ghost {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+}
+
+.cookie-btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.cookie-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.cookie-btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cookie-btn-ghost:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 600px) {
+    .cookie-popup-wrapper {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+        max-width: none;
+    }
+
+    .cookie-popup-card {
+        padding: 20px 18px;
+    }
+
+    .cookie-popup-subactions {
+        flex-direction: column;
     }
 }

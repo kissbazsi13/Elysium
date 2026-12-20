@@ -1,7 +1,35 @@
 /* ============================================
-   FESTIVAL PAGE – Imports shared styles + overrides
+   FESTIVAL PAGE – Shared hero layout + overrides
    ============================================ */
-@import url('style.css?v=40');
+.hero-section {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.hero-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1;
+}
+
+.hero-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.hero-card-spacer {
+    height: 120vh;
+    pointer-events: none;
+}
 
 /* ---- Hero Background Image (replaces video) ---- */
 .hero-bg-img {
@@ -404,5 +432,21 @@
 @media (max-width: 768px) {
     .festival-headline {
         font-size: 28px;
+    }
+    /* A FESZTIVÁLJA szó 50px-en kilógna a képernyőből */
+    .info-left h2 {
+        font-size: min(50px, 10vw);
+    }
+    /* Visszaszámláló: kisebb számok és feliratok, hogy a MÁSODPERC is a dobozban maradjon */
+    .countdown-box {
+        padding: 50px 14px;
+    }
+    .countdown-timer {
+        gap: 6px;
+        font-size: min(40px, 8vw);
+    }
+    .time-block small {
+        font-size: 9px;
+        letter-spacing: 0.5px;
     }
 }

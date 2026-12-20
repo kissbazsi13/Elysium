@@ -33,11 +33,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // A hero keret bevágott polygonját JS építi fel, hogy sima animációval el tudjon
     // tűnni: "smooth" = 0 → jelenlegi bevágott forma, "smooth" = 1 → sima téglalap.
+    const heroSection = document.querySelector(".hero-section");
+    const heroContainer = document.querySelector(".hero-container");
+    const heroBgLayer = document.querySelector(".hero-bg-layer");
+    const heroSpacer = document.querySelector(".hero-card-spacer");
+
+    if (heroSection) {
+        heroSection.style.position = "relative";
+        heroSection.style.width = "100vw";
+        heroSection.style.height = "100vh";
+    }
+    if (heroContainer) {
+        heroContainer.style.position = "absolute";
+    }
+    if (heroBgLayer) {
+        heroBgLayer.style.position = "absolute";
+        heroBgLayer.style.top = "0";
+        heroBgLayer.style.left = "0";
+        heroBgLayer.style.width = "100%";
+        heroBgLayer.style.height = "100%";
+    }
+    if (heroSpacer) {
+        heroSpacer.style.height = "120vh";
+    }
+
     const shapeState = { smooth: 0 };
     function buildHeroPath(smooth) {
         const el = document.querySelector(".hero-bg-layer");
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
+        const margin = 40 * (1 - smooth);
+        const w = (el && el.offsetWidth > 400) ? el.offsetWidth : (window.innerWidth - margin);
+        const h = (el && el.offsetHeight > 400) ? el.offsetHeight : (window.innerHeight - margin);
         const r = 5 * (1 - smooth); // a lekerekített sarkok is elsimulnak
         const cx = w / 2;
         const narrow = window.innerWidth <= 1200;
@@ -63,19 +88,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     applyHeroShape();
     window.addEventListener("resize", applyHeroShape);
-
-    const heroSpacer = document.querySelector(".hero-card-spacer");
+    window.addEventListener("load", () => {
+        applyHeroShape();
+        ScrollTrigger.refresh();
+    });
 
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: ".hero-section",
             start: "top top",
-            end: () => "+=" + ((heroSpacer ? heroSpacer.offsetHeight : 0) + window.innerHeight),
+            end: () => "+=" + ((heroSpacer && heroSpacer.offsetHeight > 400 ? heroSpacer.offsetHeight : window.innerHeight * 1.2) + window.innerHeight),
             scrub: 1,
             pin: true,
             pinSpacing: false,     // így a Rólunk szekció ténylegesen rácsúszik a hero-ra
             anticipatePin: 1,
-            invalidateOnRefresh: true
+            invalidateOnRefresh: true,
+            onRefresh: applyHeroShape
         }
     });
 
@@ -149,14 +177,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const twoCol = row.querySelector('.two-column-text');
             
             if (twoCol) {
-                // Split the two-column slide into two separate slides on mobile
-                const colDivs = Array.from(twoCol.children);
-                colDivs.forEach(col => {
+                // Mobilon a kéthasábos dia minden bekezdése külön diára kerül,
+                // különben nem fér ki a képernyőre (fent-lent levágódik)
+                twoCol.querySelectorAll('p').forEach(p => {
                     const textRow = document.createElement('div');
                     textRow.className = 'about-row';
                     const colText = document.createElement('div');
                     colText.className = 'about-text text-left';
-                    Array.from(col.children).forEach(p => colText.appendChild(p));
+                    colText.appendChild(p);
                     textRow.appendChild(colText);
                     aboutRowsContainer.insertBefore(textRow, row);
                 });
@@ -173,6 +201,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 aboutRowsContainer.insertBefore(imageRow, row);
             }
             row.remove(); // Remove the original combined row
+        });
+
+        // Ha egy dia szövege így sem fér ki (alacsony kijelző, nyitott Safari-sávok),
+        // fél pixelenként csökkentjük a betűméretet, amíg be nem fér
+        const fitAboutText = () => {
+            aboutRowsContainer.querySelectorAll('.about-text').forEach(text => {
+                const row = text.closest('.about-row');
+                let size = 16;
+                text.style.fontSize = size + 'px';
+                while (text.offsetHeight > row.clientHeight && size > 12) {
+                    size -= 0.5;
+                    text.style.fontSize = size + 'px';
+                }
+            });
+        };
+        fitAboutText();
+        if (document.fonts) document.fonts.ready.then(fitAboutText);
+        let fitTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(fitTimer);
+            fitTimer = setTimeout(fitAboutText, 150);
         });
     }
 
@@ -330,11 +379,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Mobilon a három kép a fejléc és az "Összes megtekintése" gomb közé van méretezve,
+    // hogy alacsony kijelzőn se csússzon rá a gomb az alsó képre.
+    // Ugyanezek a számok vannak a style.css-ben (.g-left-1/.g-left-2 magassága, .masonry-column gap).
+    const G_TOP = 100, G_GAP = 10, G_BOTTOM = 130;
+    const galleryH = () => document.querySelector(".gallery-section").offsetHeight;
+    const gImgH = () => (galleryH() - G_TOP - G_BOTTOM - 2 * G_GAP) / 3;
+
     // 1. Shrink hero image to center and fade out the top overlay title
     galleryTl.to(".gallery-center", {
         width: isMobile ? "86vw" : "35vw",
-        height: isMobile ? "24vh" : "80vh",
-        y: isMobile ? "-26vh" : "0",
+        height: isMobile ? gImgH : "80vh",
+        y: isMobile ? () => G_TOP + gImgH() / 2 - galleryH() / 2 : "0",
         borderRadius: "20px",
         duration: 1,
         ease: "power2.inOut"
@@ -352,7 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
             y: "50vh", // Start offscreen from bottom
             opacity: 0
         }, {
-            y: "-12vh", // Shift up to sit exactly below the top image
+            y: () => G_TOP + gImgH() + G_GAP - galleryH() / 2, // Shift up to sit exactly below the top image
             opacity: 1,
             duration: 1,
             ease: "power2.out"
@@ -540,5 +596,23 @@ document.addEventListener("DOMContentLoaded", () => {
     menuLinks.forEach(link => {
         link.addEventListener('click', closeMenu);
     });
+
+    // Lazy play footer contact video so it doesn't compete with hero video bandwidth on load
+    // (Note: .contact-section is position:fixed at top:0 during gallery scroll, so observe .gallery-section)
+    const contactVideo = document.querySelector('.contact-video');
+    const galleryTrigger = document.querySelector('.gallery-section');
+    if (contactVideo && galleryTrigger && 'IntersectionObserver' in window) {
+        const videoObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (contactVideo.preload === 'none') contactVideo.preload = 'auto';
+                    const playPromise = contactVideo.play();
+                    if (playPromise && playPromise.catch) playPromise.catch(() => {});
+                    videoObs.disconnect();
+                }
+            });
+        }, { rootMargin: '600px 0px' });
+        videoObs.observe(galleryTrigger);
+    }
 
 });
