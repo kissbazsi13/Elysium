@@ -10,6 +10,7 @@ const elysiumTranslations = {
         "nav_management": "MANAGEMENT",
         "nav_agency": "MANAGEMENT",
         "nav_events": "ESEMÉNYEK",
+        "nav_tickets": "JEGYEK",
         "nav_festival": "FESZTIVÁL",
         "nav_contact": "KAPCSOLAT",
 
@@ -174,6 +175,7 @@ const elysiumTranslations = {
         "nav_management": "MANAGEMENT",
         "nav_agency": "MANAGEMENT",
         "nav_events": "EVENTS",
+        "nav_tickets": "TICKETS",
         "nav_festival": "FESTIVAL",
         "nav_contact": "CONTACT",
 
